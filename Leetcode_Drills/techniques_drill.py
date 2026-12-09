@@ -4,21 +4,29 @@ from typing import List
 
 # ============================================================
 # EXERCISE 1: Enumerate All Substrings
-# Skill: Nested contiguous slice bounds (O(n^2) pairs)
 # ============================================================
 def all_substrings(s: str) -> List[str]:
     """
     Return a list of all non-empty contiguous substrings of `s`,
     ordered by starting index first, then ending index.
     Example: "abc" -> ["a", "ab", "abc", "b", "bc", "c"]
+
+    Runtime:
+    - Space:
+    - Time: first for loop happes n times; second for loop takes
     """
-    # TODO: implement substring enumeration
-    pass
+    n = len(s)
+    substrings = []
+    for i in range(n):
+        for j in range(i+1, n+1): 
+            # j has to depend on i. otherwise we get e.g. s[2:1] = ''
+            # s[i:j] includes i but does not include j. Similar to range.
+            substrings.append(s[i:j])
+    return substrings
 
 
 # ============================================================
 # EXERCISE 2: Binary Search — First Index >= Target
-# Skill: `while L <= R` boundary search without early return
 # ============================================================
 def first_at_least(nums: List[int], target: int) -> int:
     """
@@ -26,13 +34,16 @@ def first_at_least(nums: List[int], target: int) -> int:
     SMALLEST index `i` such that `nums[i] >= target`.
     If no element is >= target, return -1.
     """
-    # TODO: implement boundary binary search
-    pass
+    L = 0
+    R = len(nums)
+
+    while L <= R:
+
+    return 0
 
 
 # ============================================================
 # EXERCISE 3: Monotonic Stack — Next Greater Value
-# Skill: Decreasing stack of indices
 # ============================================================
 def next_greater_values(nums: List[int]) -> List[int]:
     """
@@ -46,7 +57,6 @@ def next_greater_values(nums: List[int]) -> List[int]:
 
 # ============================================================
 # EXERCISE 4: Two Pointers — Count Unique Pairs
-# Skill: Sorting + duplicate skipping without a hash set
 # ============================================================
 def count_unique_pairs(nums: List[int], target: int) -> int:
     """
@@ -59,7 +69,6 @@ def count_unique_pairs(nums: List[int], target: int) -> int:
 
 # ============================================================
 # EXERCISE 5: Intervals — Merge Overlapping Ranges
-# Skill: Sort by start + non-overlap check
 # ============================================================
 def merge_ranges(ranges: List[List[int]]) -> List[List[int]]:
     """
@@ -74,7 +83,6 @@ def merge_ranges(ranges: List[List[int]]) -> List[List[int]]:
 
 # ============================================================
 # EXERCISE 6: Kahn's Topological Sort — Task Feasibility
-# Skill: Directed edge construction + in-degree BFS
 # ============================================================
 def can_complete_tasks(num_tasks: int, deps: List[List[int]]) -> bool:
     """
